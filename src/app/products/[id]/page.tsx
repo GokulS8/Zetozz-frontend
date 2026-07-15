@@ -90,6 +90,32 @@ export default function ProductDetails() {
     const cartItemQuantity = cartItem?.quantity || 0;
     const inCart = cartItemQuantity > 0;
 
+    async function performAddToCart(productId: string, variantId: string, qty: number) {
+        try {
+            const cartData: any = {
+                productId,
+                variantId,
+                quantity: qty,
+            };
+
+            const result = await dispatch((addToCart as any)(cartData)).unwrap();
+
+            toast.success("Item added to cart successfully!", {
+                icon: <CheckCircle className="h-5 w-5 text-green-500" />
+            });
+
+            sessionStorage.removeItem("redirectAfterLogin");
+            await dispatch(fetchCart());
+            return result;
+        } catch (error: any) {
+            console.error("Error adding to cart:", error);
+            const errorMessage = error || "Failed to add to cart";
+            setError(errorMessage);
+            toast.error(errorMessage);
+            throw error;
+        }
+    }
+
     // Fetch cart when user logs in
     useEffect(() => {
         if (logedin) {
@@ -215,34 +241,6 @@ export default function ProductDetails() {
             } finally {
                 setIsUpdating(false);
             }
-        }
-    };
-
-    const performAddToCart = async (productId: string, variantId: string, qty: number) => {
-        try {
-            const cartData: any = {
-                productId: productId,
-                variantId: variantId,
-                quantity: qty,
-            };
-
-            const result = await dispatch((addToCart as any)(cartData)).unwrap();
-
-            toast.success(`Item added to cart successfully!`, {
-                icon: <CheckCircle className="h-5 w-5 text-green-500" />
-            });
-
-            sessionStorage.removeItem('redirectAfterLogin');
-            // Refetch cart to get updated data
-            await dispatch(fetchCart());
-            return result;
-
-        } catch (error: any) {
-            console.error("Error adding to cart:", error);
-            const errorMessage = error || "Failed to add to cart";
-            setError(errorMessage);
-            toast.error(errorMessage);
-            throw error;
         }
     };
 
