@@ -108,7 +108,7 @@ export default function Navbar() {
                     {/* Logo */}
                     <div className="shrink-0">
                         <img
-                            src="/ZetozzLogo.png"
+                            src="/ZetozzLogo.PNG"
                             alt="Zetozz Logo"
                             className="h-9 w-auto object-contain sm:h-11 lg:h-12"
                         />
